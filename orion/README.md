@@ -1,0 +1,18 @@
+# Orion – Réseau Avocats (version HTML autonome)
+
+Un seul fichier, `index.html`, à ouvrir dans Edge ou Chrome : aucune installation, aucune connexion requise.
+
+## Version 14 « Constellation »
+
+Refonte visuelle de la version 13 « Lumen » (17.11.26). Toutes les fonctions sont conservées : annuaire, recherche en langage naturel, filtres, fiche avec note personnelle, mandats (tableau, constellation, kanban), assistant, courrier de mandat, conflits d'intérêts, couverture spécialités × cantons, tarifs par canton, carte, noms réels chiffrés (phrase de passe, accès délégués), export / import.
+
+Nouveautés :
+
+- Thème clair et joyeux par défaut, mode nuit avec la touche `T` ou le bouton lune.
+- Bandeau de recherche rouge avec des pastilles de spécialité : un clic filtre le réseau.
+- Accueil avec quatre tuiles d'action et un « avocat du jour » pour découvrir le réseau.
+- Carte : même fond de nuit et même réseau lumineux depuis Lausanne, avec en plus les étiquettes des cantons (nombre d'avocats), le repère du siège, le zoom (+ / −, molette) et le déplacement à la souris, et l'affichage de toutes les villes.
+- Sur téléphone, barre d'onglets en bas de l'écran.
+- Petits confettis à l'enregistrement d'un mandat ou d'un favori.
+
+Les données (annuaire anonymisé, noms réels chiffrés, carte, NPA) sont identiques à celles de `soft_res/seed/`.
