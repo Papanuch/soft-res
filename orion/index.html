@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#E0193F">
+<meta name="theme-color" content="#F7F6F4">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
-<title>Orion – Réseau Avocats</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+<title>Orion Réseau sobre</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -1478,6 +1478,204 @@ h1, h2, h3, h4 { letter-spacing: -.015em; }
 :root[data-theme="dark"] .spot { border: 1px solid var(--line); }
 .swissmap { -webkit-user-select: none; user-select: none; }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   VARIANTE « SOBRE » — même structure, ton d'étude d'avocats
+   Neutres chauds, un seul rouge sourd réservé à l'essentiel,
+   angles de 4 à 8 px, filets fins, pas d'ombres portées
+   Type : Inter Tight (titres) + Inter (texte)
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --brand: #A3192E; --brand-strong: #86121F; --brand-deep: #5E0D18; --brand-tint: #F6ECEC; --brand-tint-2: #EBD5D7; --brand-rgb: 163, 25, 46;
+  --sun: #A3192E; --sun-tint: #F6ECEC; --sky: #3E5873; --sky-tint: #EDF1F5; --mint: #3F6B5A; --mint-tint: #EDF3F0; --grape: #5A5470; --grape-tint: #F0EFF4;
+  --bg: #F7F6F4; --surface: #FFFFFF; --surface-2: #F3F2EF; --surface-3: #E9E7E3;
+  --ink: #1D1D1F; --ink-2: #44444A; --muted: #75747A; --line: #E3E1DD; --line-2: #EEECE9;
+  --ok: #2F6B50; --ok-tint: #EAF2EE; --warn: #8A5A12; --warn-tint: #F7F0E3; --info: #3E5873; --info-tint: #EDF1F5;
+  --c-VD: #A3192E; --c-GE: #3E5873; --c-NE: #3F6B5A; --c-VS: #8A5A12; --c-JU: #5A5470; --c-FR: #2F4A6B; --c-BE: #5C5C60;
+  --font: 'Inter', 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Inter Tight', 'Inter', 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --pop: none; --r-card: 8px;
+}
+:root[data-theme="dark"] {
+  --bg: #121214; --surface: #18181B; --surface-2: #1E1E22; --surface-3: #27272C;
+  --ink: #F2F1EF; --ink-2: #CFCDC9; --muted: #95939A; --line: #2C2C31; --line-2: #222226;
+  --brand: #D4566A; --brand-strong: #E06A7D; --brand-tint: #2E171B; --brand-tint-2: #44202A; --brand-rgb: 212, 86, 106;
+  --sun: #D4566A; --sun-tint: #2E171B; --c-BE: #8E8D93;
+  --pop: none;
+}
+body { font-size: 14px; }
+.display, .hero h2, .split-title, .side-title, .wiz-q, .stat b, .kpi b, .big, .g-n, .gauge b, .results-count b, .donut-n {
+  font-weight: 600 !important; letter-spacing: -.025em !important; }
+::selection { background: var(--brand-tint-2); color: var(--ink); }
+
+/* Navigation : filets, onglet actif souligné */
+.nav { height: 60px; background: color-mix(in srgb, var(--surface) 92%, transparent); }
+.logo { font: 650 15px var(--font-display); }
+.logo-mark { width: 28px; height: 28px; border-radius: 6px; box-shadow: none; transform: none; background: var(--ink); }
+.logo:hover .logo-mark { transform: none; }
+.logo-mark svg { width: 20px; height: 20px; }
+.logo-mark svg [fill="#FFC233"] { fill: #E9A0AB; }
+.tabs { padding: 0; gap: 0; border: 0; border-radius: 0; background: none; align-self: stretch; }
+.tabs a { height: auto; border-radius: 0; padding: 0 14px; font-weight: 550; color: var(--muted); }
+.tabs a:hover { background: none; color: var(--ink); }
+.tabs a.on { background: none; color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.tabs a .ic { width: 16px; height: 16px; }
+.search-trigger, .privacy { height: 36px; border-radius: 6px; }
+.privacy.is-real { background: var(--brand-tint); color: var(--brand); border-color: var(--brand-tint-2); }
+
+/* Boutons et contrôles : angles nets, sans ombre */
+.btn { border-radius: 6px; font-weight: 600; }
+.btn.primary, .btn.primary:hover, .btn.primary:active { box-shadow: none; transform: none; }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.primary:hover { background: color-mix(in srgb, var(--ink) 85%, var(--bg)); border-color: transparent; }
+.btn.primary kbd { background: rgba(255, 255, 255, .16); color: var(--bg); }
+.nav-right .btn.primary.round { height: 36px; border-radius: 6px; padding: 0 14px; }
+.btn.round, .select, .chip, .seg, .seg button { border-radius: 6px !important; }
+.btn.lg { height: 44px; border-radius: 6px; font-size: 14px; }
+.icon-btn { border-radius: 6px; }
+.icon-btn.is-fav .ic, .btn.is-fav .ic { animation: none; }
+.card, .modal, .palette, .drawer, .toast, .callout, .choice, .mand, .rank, .conflict, .facts, .kcol, .kcard, .stat-grid > div { border-radius: 8px !important; }
+.modal-head h3 { font-weight: 600; }
+.tag { height: 20px; border-radius: 3px; font-weight: 550; font-size: 11px; }
+.tag.fsa { background: var(--ink); color: var(--bg); }
+.chip { height: 34px; font-weight: 550; }
+.seg { background: var(--surface-2); }
+.seg button[aria-selected="true"], .seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.drop.on > .chip, .chip-toggle input:checked + .chip { background: var(--ink); color: var(--bg); }
+
+/* Bandeau de recherche : clair, filet en bas, sans motif */
+.lead { color: var(--ink); padding-top: 44px; padding-bottom: 28px; background: var(--surface) !important; border-bottom: 1px solid var(--line); }
+:root[data-theme="dark"] .lead { background: var(--surface) !important; }
+.lead-stars { display: none; }
+.lead .kicker { color: var(--muted); font-weight: 500; font-size: 13px; }
+.lead .display { color: var(--ink); font-size: clamp(30px, 3.8vw, 44px) !important; max-width: 22ch; margin: 8px 0 22px !important; }
+.lead .display em { color: var(--muted); font-style: normal; }
+.lead .searchbar { height: 52px; border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
+.lead .searchbar:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 10%, transparent); }
+.lead .searchbar .ic { color: var(--muted); }
+.quick { gap: 6px; margin-top: 16px !important; }
+.qs { height: 32px; padding: 0 11px 0 9px; gap: 7px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 550; font-size: 13px; backdrop-filter: none; }
+.qs i { width: auto; height: auto; background: none !important; color: var(--muted); }
+.qs i .ic { width: 15px; height: 15px; }
+.qs small { font-weight: 500; color: var(--muted); opacity: 1; }
+.qs:hover { transform: none; background: var(--surface-2); border-color: color-mix(in srgb, var(--ink) 25%, var(--line)); }
+.qs.on { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; }
+.qs.on i, .qs.on small { color: var(--bg); }
+.results-count b { font-size: 26px; }
+
+/* Liste : lignes à filets, une seule surface */
+#pane-list { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.list:not(.grid) { gap: 0; }
+.lawyer, .list:not(.grid) .lawyer { border: 0 !important; border-bottom: 1px solid var(--line-2) !important; border-radius: 0 !important; transition: background .15s; }
+@media (min-width: 1100px) { .list:not(.grid) .lawyer:nth-child(odd) { border-right: 1px solid var(--line-2) !important; } }
+.lawyer:hover { transform: none; box-shadow: none !important; background: var(--surface-2) !important; }
+.list.grid .lawyer { border: 1px solid var(--line) !important; border-radius: 8px !important; }
+#pane-list:has(.list.grid) { border: 0; background: none; }
+.avatar { border-radius: 6px !important; background: color-mix(in srgb, var(--c, var(--brand)) 11%, var(--surface)) !important; color: var(--c, var(--brand)) !important; box-shadow: none; font-weight: 650; }
+:root[data-theme="dark"] .avatar { background: color-mix(in srgb, var(--c, var(--brand)) 26%, var(--surface)) !important; color: var(--ink) !important; }
+.avatar[data-c="GE"], .avatar[data-c="BE"], :root:not([data-theme="dark"]) .avatar[data-c="BE"] { color: var(--c) !important; }
+.avatar.lg { border-radius: 8px !important; transform: none; }
+.lawyer .price { font-family: var(--font); font-weight: 600; font-size: 13px; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+
+/* Accueil : tuiles en filets, avocat du jour sur fond clair */
+.hero h2 { font-size: clamp(30px, 3.6vw, 42px) !important; }
+.tiles { gap: 10px; }
+.tile.t1, .tile.t2, .tile.t3, .tile.t4, :root[data-theme="dark"] .tile { --tc: var(--surface); --tt: var(--ink); min-height: 108px; padding: 16px; gap: 14px; border: 1px solid var(--line); border-radius: 8px; box-shadow: none; }
+.tile::after { display: none; }
+.tile:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.tile:active { transform: none; box-shadow: none; }
+.tile .ic { width: 20px; height: 20px; stroke-width: 1.7; color: var(--muted); }
+.tile.t1 .ic { color: var(--brand); }
+.tile b { font: 600 15px/1.25 var(--font); letter-spacing: -.01em; }
+.tile small { color: var(--muted); opacity: 1; }
+.spot { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
+.spot-orbit { display: none; }
+.spot-badge { height: 24px; padding: 0 9px; border-radius: 4px; background: var(--brand-tint); color: var(--brand); font-weight: 650; font-size: 12px; }
+.spot .icon-btn { color: var(--muted); }
+.spot .icon-btn:hover { background: var(--surface-2); color: var(--ink); }
+.spot-who .avatar { width: 52px; height: 52px; font-size: 17px; border-radius: 8px !important; transform: none; }
+.spot-who h3 { font: 600 18px/1.2 var(--font-display); }
+.spot-who p { color: var(--muted); }
+.spot .tag { background: var(--surface-2); color: var(--ink-2); }
+.spot .tag.fsa { background: var(--ink); color: var(--bg); }
+.spot-facts { background: var(--surface-2); border: 0; border-radius: 6px; color: var(--ink-2); }
+.spot-facts .ic { color: var(--muted); }
+.spot-price b { font: 600 22px/1 var(--font-display); letter-spacing: -.02em; }
+.spot-price small { color: var(--muted); }
+.spot .btn { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: none; }
+.stat { border-radius: 8px; }
+.stat b { font-size: 30px !important; color: var(--ink) !important; }
+.stat:nth-child(1) b { color: var(--brand) !important; }
+
+/* Carte : même fenêtre de nuit, détails plus fins */
+.carte-stage, #pane-map, .carte-side { border-radius: 8px !important; }
+.swissmap .clabel rect { rx: 3px; }
+.swissmap .clabel .cn { fill: #E9A0AB; }
+.swissmap .canton.selected { stroke: #fff; filter: drop-shadow(0 0 10px rgba(255, 255, 255, .35)); }
+.swissmap .clabel.sel rect { fill: #fff; }
+.swissmap .hq path { fill: #fff; filter: none; }
+.swissmap .hq text { fill: #fff; }
+.swissmap .land .canton:hover { transform: translateY(-2px); }
+.mapzoom button { border-radius: 6px; }
+.carte-stage .seg button[aria-pressed="true"] { background: #fff; color: #17121A; box-shadow: none; }
+.hud-stats span b { color: #fff; }
+.map-labels-toggle { border-radius: 6px; }
+.map-labels-toggle[aria-pressed="true"] { background: rgba(255, 255, 255, .14); color: #fff; border-color: rgba(255, 255, 255, .35); }
+
+/* Roulette et téléphone */
+.orb { background: var(--ink) !important; border: 0; box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45) !important; }
+.orb::after { display: none; }
+.kcard:hover { box-shadow: none; }
+.choice:hover { transform: none; box-shadow: none; }
+@media (max-width: 900px) {
+  .nav { background: var(--surface); }
+  .tabs { border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 10px 30px -14px rgba(0, 0, 0, .3); }
+  .tabs a { color: var(--muted); border-radius: 6px; }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a.on { background: var(--surface-2); color: var(--ink); box-shadow: none; }
+  .lead { padding-top: 26px; }
+  .lead .searchbar { height: auto; }
+}
+:root[data-theme="dark"] .logo-mark { background: #2C2C31; }
+:root[data-theme="dark"] .orb { background: var(--surface-3) !important; border: 1px solid var(--line); }
+
+/* ── Répartition du réseau (bandeau de recherche) ── */
+.lead { display: grid; grid-template-rows: 1fr auto; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); column-gap: 56px; align-items: end; }
+.lead > * { grid-column: 1 / -1; max-width: none; margin-left: 0 !important; margin-right: 0 !important; }
+.lead > .kicker { grid-column: 1; grid-row: 1; }
+.lead > .display { grid-column: 1; grid-row: 2; }
+.lead > .lead-panel { grid-column: 2; grid-row: 1 / 3; align-self: end; margin-bottom: 22px; }
+.lead > .kicker { align-self: end; }
+.lead-panel { padding: 14px 16px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.rp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 13px; font-weight: 600; }
+.rp-head small { color: var(--muted); font-weight: 500; font-size: 12px; }
+.rp-bar { display: flex; gap: 2px; height: 28px; }
+.rp-seg { min-width: 6px; display: flex; align-items: center; padding: 0 7px; border-radius: 3px; background: var(--c); color: #fff; font-size: 11px; font-weight: 650; letter-spacing: .03em; overflow: hidden; transition: opacity .15s, box-shadow .15s; }
+.rp-seg:first-child { border-radius: 5px 3px 3px 5px; }
+.rp-seg:last-child { border-radius: 3px 5px 5px 3px; }
+.rp-seg:hover { opacity: .85; }
+.rp-seg.dim, .rp-legend button.dim { opacity: .3; }
+.rp-seg.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--ink); }
+.rp-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 14px; margin-top: 10px; }
+.rp-legend button { display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 4px; font-size: 12.5px; color: var(--ink-2); text-align: left; transition: opacity .15s, background .15s; }
+.rp-legend button:hover { background: var(--surface-2); color: var(--ink); }
+.rp-legend button.on { color: var(--ink); font-weight: 600; background: var(--surface-2); }
+.rp-legend i { width: 8px; height: 8px; border-radius: 2px; flex: none; background: var(--c); }
+.rp-legend b { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+:root[data-theme="dark"] .rp-seg[data-c="BE"] { color: #121214; }
+@media (max-width: 1000px) {
+  .lead { grid-template-columns: minmax(0, 1fr); }
+  .lead > .lead-panel { grid-column: 1; grid-row: auto; order: 9; margin: 16px 0 0; }
+  .lead > .quick { order: 8; }
+}
+@media (max-width: 480px) { .rp-legend { gap: 0 8px; } .rp-legend button { font-size: 12px; } }
+
+/* ── Graphiques de l'accueil plus fins ── */
+.donut-svg circle { stroke-width: 14; }
+.bar-track { height: 6px; border-radius: 3px; }
+.bar-track i { border-radius: 3px !important; }
+.legend i { border-radius: 2px; }
+
 </style>
 </head>
 <body>
@@ -1590,7 +1788,8 @@ h1, h2, h3, h4 { letter-spacing: -.015em; }
         <div class="lead">
           <p class="kicker" id="leadKicker">Réseau de partenaires · Suisse romande</p>
           <div class="lead-stars" aria-hidden="true"><svg viewBox="0 0 300 200"><g stroke="#fff" stroke-opacity=".35" stroke-width="1" fill="none"><path d="M60 30 L120 80 L150 95 L180 110 L240 170 M120 80 L70 160 M180 110 L250 40"/></g><g fill="#fff"><circle cx="60" cy="30" r="4.5"/><circle cx="250" cy="40" r="3.5"/><circle cx="70" cy="160" r="3.5"/><circle cx="240" cy="170" r="5"/></g><g fill="#FFC233"><circle cx="120" cy="80" r="4"/><circle cx="150" cy="95" r="4"/><circle cx="180" cy="110" r="4"/></g></svg></div>
-          <h2 class="display">Trouvons le bon avocat, <em>en deux clics.</em></h2>
+          <h2 class="display">Trouver le bon avocat <em>dans le réseau romand</em></h2>
+          <aside class="lead-panel" id="leadPanel" aria-label="Répartition du réseau par canton"></aside>
           <div class="searchbar" id="searchbar">
             <label class="field grow">
               <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
@@ -2002,7 +2201,7 @@ h1, h2, h3, h4 { letter-spacing: -.015em; }
   <div class="modal-body center">
     <span class="brand-mark xl" aria-hidden="true">O</span>
     <h3>Orion Réseau Avocats</h3>
-    <p class="hint">Version 14 « Constellation » · Protection juridique · Suisse romande</p>
+    <p class="hint">Version 14 « Constellation » · variante sobre · Protection juridique · Suisse romande</p>
     <p class="about-stats" id="aboutStats"></p>
     <span class="jubile">★ Jubilé 1976–2026 · 50 ans</span>
     <p class="hint">Application 100 % autonome, aucune connexion requise.<br>Données embarquées : annuaire, carte suisse, 3'362 NPA.<br>Noms réels chiffrés (AES-256-GCM), déchiffrés en mémoire uniquement.</p>
@@ -4973,7 +5172,7 @@ const Theme = {
     const s = store.get(KEYS.theme);
     const t = s === 'dark' || s === 'light' ? s : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     document.documentElement.dataset.theme = t;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#120E14' : '#E0193F');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#121214' : '#F7F6F4');
   },
 };
 
@@ -5001,13 +5200,47 @@ function installJoy() {
   const t0 = toast;
   toast = function (msg, ...rest) {
     t0(msg, ...rest);
-    if (/^(Mandat enregistré|♥ Ajouté|Avocat ajouté|Visite terminée)/.test(String(msg))) Party.burst();
+    /* variante sobre : pas de confettis */
   };
+}
+
+/* ══ Variante sobre : répartition du réseau par canton (bandeau de recherche) ══ */
+const Repart = {
+  init() {
+    CHART_COLORS.splice(0, CHART_COLORS.length, '#A3192E', '#3E5873', '#3F6B5A', '#8A5A12', '#5A5470', '#9A9893');
+    this.render();
+  },
+  render() {
+    const el = $('leadPanel'); if (!el) return;
+    const cc = countBy(AVOCATS, a => a.canton), tot = AVOCATS.length || 1;
+    const list = Object.entries(cc).sort((a, b) => b[1] - a[1]);
+    el.innerHTML = `
+      <div class="rp-head"><span>Répartition du réseau</span><small>${plural(tot, 'avocat')} · ${list.length} cantons</small></div>
+      <div class="rp-bar" role="group" aria-label="Avocats par canton">${list.map(([c, n]) =>
+        `<button class="rp-seg" data-act="leadCanton" data-canton="${esc(c)}" data-c="${esc(c)}" style="flex:${n}" title="${esc(cantonName(c))} : ${plural(n, 'avocat')}"><span>${n / tot >= .09 ? esc(c) : ''}</span></button>`).join('')}</div>
+      <div class="rp-legend">${list.map(([c, n]) =>
+        `<button data-act="leadCanton" data-canton="${esc(c)}" data-c="${esc(c)}"><i></i>${esc(cantonName(c))}<b>${n}</b></button>`).join('')}</div>`;
+    this.sync();
+  },
+  sync() {
+    const any = S.cantons.size > 0;
+    $$('#leadPanel [data-canton]').forEach(b => {
+      const on = S.cantons.has(b.dataset.canton);
+      b.classList.toggle('on', on); b.classList.toggle('dim', any && !on); b.setAttribute('aria-pressed', on);
+    });
+  },
+};
+ACTIONS.leadCanton = d => { App.go('annuaire'); Annuaire.setTab('list'); setFilters({ cantons: toggleIn(S.cantons, d.canton) }); };
+function installSobre() {
+  Repart.init();
+  const f = Annuaire.refresh; Annuaire.refresh = function (...a) { const r = f.apply(this, a); Repart.sync(); return r; };
+  const g = App.dataChanged; App.dataChanged = function (...a) { const r = g.apply(this, a); Repart.render(); return r; };
 }
 
 /* ══ Démarrage ══ */
 function boot() {
   installJoy();
+  installSobre();
   Theme.sync();
   Privacy.init();
   try { loadFilters(JSON.parse(session.get(KEYS.fstate))); } catch (e) { /* aucun état à restaurer */ }
