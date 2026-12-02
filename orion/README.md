@@ -16,4 +16,12 @@ Nouveautés :
 - Carte : même fond de nuit et même réseau lumineux depuis Lausanne, avec en plus les étiquettes des cantons (nombre d'avocats), le repère du siège, le zoom (+ / −, molette) et le déplacement à la souris, et l'affichage de toutes les villes.
 - Sur téléphone, barre d'onglets en bas de l'écran.
 
+Suivi des mandats (02.12.26) :
+
+- Quatre statuts : envoyé, accepté, en cours, clos (tableau, kanban sur quatre colonnes, formulaire, export CSV).
+- Date d'acceptation et date de prochaine relance ; un mandat envoyé sans réponse depuis 7 jours, ou dont la relance est due, passe « à relancer ». Rappel à l'ouverture, filtre « À relancer », boutons « Accepté » et « Relancé » sur la fiche.
+- Fiche avocat enrichie : historique des mandats, délai de réponse moyen, satisfaction moyenne (notes par dossier), honoraires.
+- Tableau de bord : mandats du mois par statut, liste à relancer, manques du réseau (spécialités absentes par canton), tarifs moyens par canton et par spécialité.
+- Les mandats existants restent compatibles : un ancien mandat « en cours » garde son statut.
+
 Les données (annuaire anonymisé, noms réels chiffrés, carte, NPA) sont identiques à celles de `soft_res/seed/`.

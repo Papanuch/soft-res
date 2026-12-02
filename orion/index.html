@@ -1709,6 +1709,77 @@ body { font-size: 14px; }
   .fbar { gap: 8px; }
 }
 
+
+/* ── Suivi des mandats : statuts, performance, tableau de bord ── */
+.tag.st { text-transform: none; }
+.tag.st-envoy { background: var(--info-tint); color: var(--info); }
+.tag.st-accept { background: var(--ok-tint); color: var(--ok); }
+.tag.st-encours { background: var(--surface-3); color: var(--ink); }
+.tag.st-clos { background: transparent; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.tag.bad { background: var(--brand-tint); color: var(--brand); }
+.perf { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 12px 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.perf > div { padding: 12px 14px; min-width: 0; }
+.perf > div + div { border-left: 1px solid var(--line-2); }
+.perf b { display: block; font: 600 18px/1.15 var(--font-display); letter-spacing: -.02em; overflow-wrap: anywhere; }
+.perf b small { font-size: 12px; color: var(--muted); font-weight: 500; }
+.perf span { display: block; margin-top: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.perf > div > small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.perf .stars { font-size: 11px; color: #B8860B; }
+@media (max-width: 640px) { .perf { grid-template-columns: 1fr 1fr; } .perf > div:nth-child(3) { border-left: 0; } .perf > div:nth-child(n+3) { border-top: 1px solid var(--line-2); } }
+.mand { align-items: flex-start; }
+.mand-meta { color: var(--ink-2) !important; }
+.mand-quick { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.drawer-sec .callout { margin: 8px 0; }
+
+.kanban { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+.kcol[data-col="sent"] h4::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--info); }
+.kcard b .tag { margin-left: 4px; vertical-align: 1px; }
+@media (max-width: 1100px) { .kanban { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+@media (max-width: 640px) { .kanban { grid-template-columns: 1fr !important; } }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)) !important; }
+.kpi.alert b { color: var(--brand) !important; }
+
+/* Ce mois-ci */
+.month-top { display: flex; align-items: baseline; gap: 12px; color: var(--muted); font-size: 13px; }
+.month-top .big { font-size: 44px !important; }
+.statbar { display: flex; gap: 2px; height: 10px; margin: 14px 0 8px; }
+.statbar i { border-radius: 2px; }
+.statbar .empty-bar { flex: 1; background: var(--surface-3); }
+.statbar .st-envoy, .statlegend .st-envoy { background: var(--info); }
+.statbar .st-accept, .statlegend .st-accept { background: var(--ok); }
+.statbar .st-encours, .statlegend .st-encours { background: var(--ink-2); }
+.statbar .st-clos, .statlegend .st-clos { background: var(--line); }
+.statlegend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 10px; font-size: 12.5px; color: var(--ink-2); }
+.statlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.statlegend i { width: 8px; height: 8px; border-radius: 2px; }
+.statlegend b { font-variant-numeric: tabular-nums; }
+
+/* À relancer */
+.todo-row { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line-2); }
+.todo-row:last-child { border-bottom: 0; }
+.todo-main { flex: 1; min-width: 0; text-align: left; }
+.todo-main b { display: block; font-size: 13px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.todo-main small { color: var(--brand); font-size: 12px; }
+
+/* Manques du réseau */
+.gaps { display: flex; flex-direction: column; }
+.gap-row { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line-2); font-size: 13px; }
+.gap-row:last-child { border-bottom: 0; }
+.gap-row span { display: flex; flex-wrap: wrap; gap: 4px; }
+.gap-row .tag { cursor: pointer; }
+.gap-row .tag:hover { background: var(--ink); color: var(--bg); }
+
+/* Tarifs moyens */
+.rates h4 { margin: 4px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.rates h4 + .rate-row { margin-top: 0; }
+.rates .rate-row + h4 { margin-top: 14px; }
+.rate-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 52px; gap: 10px; align-items: center; padding: 3px 0; font-size: 12.5px; }
+.rate-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.rate-row i { position: relative; height: 6px; border-radius: 3px; background: var(--surface-3); }
+.rate-row i b { display: block; height: 100%; border-radius: 3px; background: var(--c, var(--ink-2)); }
+.rate-row i em { position: absolute; top: -4px; bottom: -4px; width: 1.5px; margin-left: -.75px; background: var(--ink); }
+.rate-row strong { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
 </style>
 </head>
 <body>
@@ -1923,6 +1994,8 @@ body { font-size: 14px; }
           <section class="split-col" aria-label="Mon activité">
             <h3 class="split-title">Mon activité <small>mandats, plafonds, rotation</small></h3>
             <article class="card dash-card wide"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Activité</h3><small id="dashActTotal"></small></header><div id="dashActivity"></div></article>
+            <article class="card dash-card"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Ce mois-ci</h3><small id="dashMonthLbl"></small></header><div id="dashMonth"></div></article>
+            <article class="card dash-card"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-alert"/></svg>À relancer</h3><small id="dashTodoN"></small></header><div id="dashTodo"></div></article>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-chf"/></svg>Plafonds de couverture</h3></header><div id="dashGauge"></div></article>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>Mandats</h3><small id="homeMandCount"></small></header><div class="links" id="homeMandats"></div></article>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg>À qui le tour ?</h3><small>rotation</small></header><div class="links" id="dashRotation"></div></article>
@@ -1933,6 +2006,8 @@ body { font-size: 14px; }
             <h3 class="split-title">Le réseau <small>spécialités, cantons, villes</small></h3>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-pie"/></svg>Spécialités</h3></header><div class="donut" id="homeDonut"></div></article>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Cantons</h3><small>cliquer pour filtrer</small></header><div class="bars" id="homeCantons"></div></article>
+            <article class="card dash-card"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Manques du réseau</h3><small id="dashGapsN"></small></header><div id="dashGaps"></div></article>
+            <article class="card dash-card"><header><h3><svg class="ic" aria-hidden="true"><use href="#i-chf"/></svg>Tarifs moyens</h3><small id="dashRatesAvg"></small></header><div id="dashRates"></div></article>
             <article class="card dash-card "><header><h3><svg class="ic" aria-hidden="true"><use href="#i-city"/></svg>Principales villes</h3></header><div class="links" id="homeVilles"></div></article>
           </section>
         </div>
@@ -1973,6 +2048,8 @@ body { font-size: 14px; }
             <button data-f="tous">Tous</button>
             <button data-f="cours">En cours</button>
             <button data-f="clos">Clos</button>
+            <button data-f="envoye">Envoyés</button>
+            <button data-f="relance">À relancer</button>
             <button data-f="attention">À surveiller</button>
           </div>
           <span class="grow"></span>
@@ -1982,7 +2059,7 @@ body { font-size: 14px; }
         <div class="card table-scroll" id="mvTableWrap"><table class="mv" id="mvTable"></table></div>
         <div class="kanban" id="mvBoard" hidden></div>
         <div class="sky card" id="mvSky" hidden></div>
-        <p class="pane-hint"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>« À surveiller » : plafond de couverture atteint à 80 % ou dépassé, ou mandat ouvert depuis plus de 180 jours. Cliquer une ligne pour la modifier.</p>
+        <p class="pane-hint"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>« À relancer » : mandat envoyé sans réponse depuis 7 jours, ou date de relance atteinte. « À surveiller » : relance due, plafond atteint à 80 % ou dépassé, ou mandat ouvert depuis plus de 180 jours. Cliquer une ligne pour la modifier.</p>
       </div>
     </section>
 
@@ -2169,7 +2246,9 @@ body { font-size: 14px; }
       <label>Assuré·e<input id="mdAssure" placeholder="Nom de l'assuré·e"></label>
       <label>Partie adverse<input id="mdAdverse" placeholder="Nom de la partie adverse"></label>
       <label>Matière<select id="mdMat"></select></label>
-      <label>Statut<select id="mdStatut"><option value="en cours">En cours</option><option value="clos">Clos</option></select></label>
+      <label>Statut<select id="mdStatut"><option value="envoyé">Envoyé</option><option value="accepté">Accepté</option><option value="en cours">En cours</option><option value="clos">Clos</option></select></label>
+      <label>Accepté le<input id="mdAccept" type="date"></label>
+      <label>Prochaine relance<input id="mdRelance" type="date"></label>
       <label>Plafond de couverture (CHF)<input id="mdPlafond" inputmode="numeric" placeholder="p. ex. 5000"></label>
       <label>Honoraires facturés (CHF)<input id="mdHono" inputmode="numeric" placeholder="cumul des notes d'honoraires"></label>
       <label class="full">Remarque<input id="mdNote" placeholder="Facultatif"></label>
@@ -2587,7 +2666,7 @@ function mandStats(id) {
   return mandIdx.get(+id) || NO_MANDATS;
 }
 function addMandat(m) {
-  Local.mandats.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), statut: 'en cours', eval: 0, ...m });
+  Local.mandats.unshift({ id: Date.now() + Math.floor(Math.random() * 1000), statut: 'envoyé', eval: 0, ...m });
   Local.saveMandats();
 }
 const findMandat = id => Local.mandats.find(m => m.id === +id);
@@ -3201,11 +3280,12 @@ const Fiche = {
       return `
       <div class="mand ${closed ? 'is-closed' : ''}">
         <div class="mand-main">
-          <b>${esc(m.ref || 'sans réf.')}</b> <span class="tag ${closed ? '' : 'ok'}">${closed ? 'clos' : 'en cours'}</span>
+          <b>${esc(m.ref || 'sans réf.')}</b> ${statutTag(m)}
           ${mandFlags(m).map(f => `<span class="tag ${f.tone}">${esc(f.txt)}</span>`).join(' ')}
           <small>${fmtDate(m.date)} · ${esc(m.assure || '?')}${m.adverse ? ' c/ ' + esc(m.adverse) : ''} · ${esc(m.matiere || '')}</small>
           ${h || p ? `<small class="mand-money">${h ? 'Honoraires ' + fmtCHF(h) : 'Aucun honoraire saisi'}${p ? ' · plafond ' + fmtCHF(p) : ''}</small>` : ''}
           ${m.note ? `<small class="mand-note">${esc(m.note)}</small>` : ''}
+          ${Suivi.meta(m)}${Suivi.quick(m)}
         </div>
         <div class="mand-acts">
           <div class="starpick" role="radiogroup" aria-label="Évaluation">${[1, 2, 3, 4, 5].map(v => `<button class="${m.eval >= v ? 'on' : ''}" data-act="mEval" data-mid="${m.id}" data-v="${v}" aria-label="${v}/5">★</button>`).join('')}</div>
@@ -3216,8 +3296,9 @@ const Fiche = {
     }).join('');
     return `
       <section class="drawer-sec">
-        <h3>${ico('i-doc')}Mandats confiés <span class="count-pill ${s.n ? 'on' : ''}">${s.n}</span>${s.avg ? `<small>${stars(s.avg)} ${s.avg}/5</small>` : ''}</h3>
+        <h3>${ico('i-doc')}Historique des mandats <span class="count-pill ${s.n ? 'on' : ''}">${s.n}</span>${s.avg ? `<small>${stars(s.avg)} ${s.avg}/5</small>` : ''}</h3>
         <p class="hint">${s.last ? `Dernier mandat il y a <b>${daysAgo(s.last)} j</b> (${fmtDate(s.last)}) · ${s.enCours} en cours${s.hono ? ' · ' + fmtCHF(s.hono) + ' facturés' : ''}` : 'Aucun mandat enregistré — à qui le tour ?'}</p>
+        ${Suivi.perfStrip(id)}
         <div class="mand-list">${rows}</div>
         <div class="btn-row"><button class="btn" data-act="mandNew" data-id="${id}">${ico('i-plus')}Enregistrer un mandat</button><small class="hint">Stocké sur ce poste — pensez à exporter vos données.</small></div>
       </section>`;
@@ -4304,10 +4385,14 @@ function mandFlags(m) {
   if (p && h > p) f.push({ tone: 'bad', txt: 'Plafond dépassé de ' + fmtCHF(h - p) });
   else if (p && h >= p * 0.8) f.push({ tone: 'warn', txt: 'Plafond atteint à ' + Math.round(h / p * 100) + ' %' });
   if (m.statut !== 'clos' && m.date && daysAgo(m.date) > LONG_OPEN_DAYS) f.push({ tone: 'warn', txt: 'Ouvert depuis ' + daysAgo(m.date) + ' j' });
+  if (needsRelance(m)) f.push({ tone: 'bad', txt: m.relance ? 'À relancer (prévu le ' + fmtDate(m.relance) + ')' : 'Sans réponse depuis ' + daysAgo(m.date) + ' j' });
   return f;
 }
 function setMandStatut(m, statut) {
-  m.statut = statut === 'clos' ? 'clos' : 'en cours';
+  const prev = m.statut;
+  m.statut = STATUTS.includes(statut) ? statut : 'en cours';
+  if (prev === 'envoyé' && m.statut !== 'envoyé') { if (!m.acceptation) m.acceptation = today(); delete m.relance; }
+  if (m.statut === 'envoyé') delete m.acceptation;
   if (m.statut === 'clos') m.cloture = m.cloture || today(); else delete m.cloture;
 }
 /* Durée en jours : depuis l'attribution (en cours) ou jusqu'à la clôture (clos). */
@@ -4330,12 +4415,12 @@ const MandForm = {
     $('mdWho').hidden = pick; $('mdAvocatRow').hidden = !pick;
     if (pick) $('mdAvocat').innerHTML = [...AVOCATS].sort((a, b) => a.avocat.localeCompare(b.avocat, 'fr')).map(a => `<option value="${a.id}">${esc(a.avocat)} — ${esc(a.ville)}</option>`).join('');
     else $('mdWho').innerHTML = 'Avocat : <b>' + esc(lawyerName(this.avocat)) + '</b>';
-    const v = { ref: '', date: today(), assure: '', adverse: '', matiere: SPEC_NAMES[0], statut: 'en cours', plafond: '', honoraires: '', note: '', ...(m || {}) };
+    const v = { ref: '', date: today(), assure: '', adverse: '', matiere: SPEC_NAMES[0], statut: 'envoyé', plafond: '', honoraires: '', note: '', ...(m || {}) };
     const mats = SPEC_NAMES.includes(v.matiere) || !v.matiere ? SPEC_NAMES : [v.matiere, ...SPEC_NAMES];
     $('mdMat').innerHTML = mats.map(x => `<option ${x === v.matiere ? 'selected' : ''}>${esc(x)}</option>`).join('');
     $('mdRef').value = v.ref || ''; $('mdDate').value = v.date || today();
     $('mdAssure').value = v.assure || ''; $('mdAdverse').value = v.adverse || '';
-    $('mdStatut').value = v.statut === 'clos' ? 'clos' : 'en cours';
+    $('mdStatut').value = statutTxt(v); $('mdAccept').value = v.acceptation || ''; $('mdRelance').value = v.relance || '';
     $('mdPlafond').value = v.plafond || ''; $('mdHono').value = v.honoraires || '';
     $('mdNote').value = v.note || '';
     $('mdDelete').hidden = !m;
@@ -4353,10 +4438,10 @@ const MandForm = {
     const vals = { ref, date: $('mdDate').value || today(), assure, adverse: $('mdAdverse').value.trim(), matiere: $('mdMat').value,
       note: $('mdNote').value.trim(), plafond: chfNum($('mdPlafond').value), honoraires: chfNum($('mdHono').value) };
     const m = this.mid != null ? findMandat(this.mid) : null;
-    if (m) { Object.assign(m, vals); setMandStatut(m, $('mdStatut').value); Local.saveMandats(); toast('Mandat mis à jour ✓'); }
+    if (m) { Object.assign(m, vals); setMandStatut(m, $('mdStatut').value); Suivi.dates(m, false); Local.saveMandats(); toast('Mandat mis à jour ✓'); }
     else {
       addMandat({ avocat: this.avocat ?? +$('mdAvocat').value, ...vals });
-      if ($('mdStatut').value === 'clos') { setMandStatut(Local.mandats[0], 'clos'); Local.saveMandats(); }
+      setMandStatut(Local.mandats[0], $('mdStatut').value); Suivi.dates(Local.mandats[0], true); Local.saveMandats();
       toast('Mandat enregistré ✓');
     }
     Dlg.close('mandDlg');
@@ -4380,7 +4465,7 @@ const Mandats = {
   COLS: [['date', 'Date'], ['ref', 'Référence'], ['avocat', 'Avocat'], [null, 'Parties', 'hide-sm'], ['statut', 'Statut'], ['hono', 'Honoraires / plafond', 'num'], ['age', 'Durée', 'num hide-sm']],
   KEYS: {
     date: m => m.date || '', ref: m => strip(m.ref), avocat: m => strip(lawyerName(m.avocat)),
-    statut: m => m.statut === 'clos' ? 1 : 0, hono: m => +m.honoraires || 0, age: m => mandAge(m),
+    statut: m => STATUTS.indexOf(statutTxt(m)), hono: m => +m.honoraires || 0, age: m => mandAge(m),
   },
 
   init() {
@@ -4397,7 +4482,7 @@ const Mandats = {
   rows() {
     const toks = strip(this.q).split(/\s+/).filter(Boolean), f = this.filter;
     const rows = Local.mandats.filter(m =>
-      (f === 'tous' || (f === 'cours' && m.statut !== 'clos') || (f === 'clos' && m.statut === 'clos') || (f === 'attention' && mandFlags(m).length > 0))
+      (f === 'tous' || (f === 'cours' && m.statut !== 'clos') || (f === 'clos' && m.statut === 'clos') || (f === 'attention' && mandFlags(m).length > 0) || (f === 'relance' && needsRelance(m)) || (f === 'envoye' && m.statut === 'envoyé'))
       && (!toks.length || (hay => toks.every(t => hay.includes(t)))(strip([m.ref, m.assure, m.adverse, m.matiere, m.note, lawyerName(m.avocat)].join(' ')))));
     const key = this.KEYS[this.sort] || this.KEYS.date;
     return rows.sort((a, b) => { const x = key(a), y = key(b); return (x < y ? -1 : x > y ? 1 : 0) * this.dir || (b.date || '').localeCompare(a.date || ''); });
@@ -4407,7 +4492,7 @@ const Mandats = {
     const all = Local.mandats, open = all.filter(m => m.statut !== 'clos').length;
     const hono = all.reduce((s, m) => s + (+m.honoraires || 0), 0);
     const flagged = all.filter(m => mandFlags(m).length).length;
-    $('mvKpis').innerHTML = [[open, 'en cours'], [all.length - open, 'clos'], [fmtCHF(hono), 'honoraires facturés (cumul)'], [flagged, 'à surveiller', flagged ? 'alert' : '']]
+    $('mvKpis').innerHTML = [[open, 'en cours'], [all.length - open, 'clos'], [fmtCHF(hono), 'honoraires facturés (cumul)'], [flagged, 'à surveiller', flagged ? 'alert' : ''], [all.filter(needsRelance).length, 'à relancer', all.some(needsRelance) ? 'alert' : '']]
       .map(([n, l, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${l}</span></div>`).join('');
     $$('#mvSeg [data-f]').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === this.filter));
     setVal($('mvSearch'), this.q);
@@ -4427,7 +4512,7 @@ const Mandats = {
         <td><b>${esc(m.ref || 'sans réf.')}</b><small>${esc(m.matiere || '')}</small></td>
         <td>${lawyer(m.avocat) ? `<button class="link" data-act="fiche" data-id="${m.avocat}" title="Ouvrir la fiche">${esc(lawyerName(m.avocat))}</button>` : esc(lawyerName(m.avocat))}</td>
         <td class="hide-sm">${esc(m.assure || '?')}${m.adverse ? ' c/ ' + esc(m.adverse) : ''}${m.note ? `<small>${esc(m.note)}</small>` : ''}</td>
-        <td><span class="tag ${closed ? '' : 'ok'}">${closed ? 'clos' : 'en cours'}</span>${flags.length ? `<div class="tags">${flags.map(f => `<span class="tag ${f.tone}">${esc(f.txt)}</span>`).join('')}</div>` : ''}</td>
+        <td>${statutTag(m)}${flags.length ? `<div class="tags">${flags.map(f => `<span class="tag ${f.tone}">${esc(f.txt)}</span>`).join('')}</div>` : ''}</td>
         <td class="num">${h ? fmtCHF(h) : '—'}${p ? ` <small>sur ${fmtCHF(p)}</small><div class="meter ${h > p ? 'over' : ''}"><i style="width:${Math.min(100, Math.round(h / p * 100))}%"></i></div>` : ''}</td>
         <td class="num hide-sm">${m.date ? mandAge(m) + ' j' : '—'}</td>
       </tr>`;
@@ -4440,9 +4525,9 @@ const Mandats = {
     if (!rows.length) { toast('Aucun mandat à exporter', 'warn'); return; }
     if (!await guardReal()) return;
     const q = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const head = 'Date;Référence;Avocat;Canton;Assuré·e;Partie adverse;Matière;Statut;Clôture;Plafond (CHF);Honoraires (CHF);Durée (j);Évaluation;Remarque';
-    const lines = rows.map(m => [m.date, m.ref, lawyerName(m.avocat), lawyer(m.avocat)?.canton || '', m.assure, m.adverse, m.matiere, m.statut === 'clos' ? 'clos' : 'en cours',
-      m.cloture || '', m.plafond || '', m.honoraires || '', m.date ? mandAge(m) : '', m.eval || '', m.note].map(q).join(';'));
+    const head = 'Date;Référence;Avocat;Canton;Assuré·e;Partie adverse;Matière;Statut;Acceptation;Relances;Clôture;Plafond (CHF);Honoraires (CHF);Durée (j);Évaluation;Remarque';
+    const lines = rows.map(m => [m.date, m.ref, lawyerName(m.avocat), lawyer(m.avocat)?.canton || '', m.assure, m.adverse, m.matiere, statutTxt(m),
+      m.acceptation || '', m.relances || 0, m.cloture || '', m.plafond || '', m.honoraires || '', m.date ? mandAge(m) : '', m.eval || '', m.note].map(q).join(';'));
     download('orion_mandats_' + today().replace(/-/g, '') + '.csv', '﻿' + [head, ...lines].join('\r\n'), 'text/csv;charset=utf-8');
     toast('Export CSV : ' + plural(rows.length, 'mandat'));
   },
@@ -4515,8 +4600,8 @@ const MandX = {
       const col = e.target.closest('.kcol'); if (!col) return;
       e.preventDefault();
       const m = findMandat(e.dataTransfer.getData('text/plain')); if (!m) return;
-      const want = col.dataset.col === 'closed' ? 'clos' : 'en cours';
-      if ((m.statut === 'clos' ? 'clos' : 'en cours') !== want) { setMandStatut(m, want); Local.saveMandats(); if (want === 'clos') FX.burst(e.clientX, e.clientY); toast(want === 'clos' ? 'Mandat ' + (m.ref || '') + ' clos' : 'Mandat ' + (m.ref || '') + ' rouvert'); }
+      const want = { closed: 'clos', sent: 'envoyé', open: m.statut === 'accepté' ? 'accepté' : 'en cours' }[col.dataset.col] || statutTxt(m);
+      if (statutTxt(m) !== want) { setMandStatut(m, want); Local.saveMandats(); if (want === 'clos') FX.burst(e.clientX, e.clientY); toast(want === 'clos' ? 'Mandat ' + (m.ref || '') + ' clos' : 'Mandat ' + (m.ref || '') + ' rouvert'); }
       Fiche.afterChange();
     });
     const sky = $('mvSky');
@@ -4538,7 +4623,7 @@ const MandX = {
         statut → couleur) ; les mandats d'un même avocat sont reliés, comme une constellation. ── */
   tip(m) {
     const h = +m.honoraires || 0, p = +m.plafond || 0;
-    return `<b>${esc(m.ref || 'sans réf.')}</b> · ${esc(lawyerName(m.avocat))}<br>${esc(m.assure || '?')}${m.adverse ? ' c/ ' + esc(m.adverse) : ''}<br>${fmtDate(m.date)} · ${m.statut === 'clos' ? 'clos' : 'en cours'}${h || p ? '<br>' + (h ? fmtCHF(h) : '—') + (p ? ' sur ' + fmtCHF(p) : '') : ''}${mandFlags(m).map(f => '<br>⚠ ' + esc(f.txt)).join('')}<br><small>Cliquer pour modifier</small>`;
+    return `<b>${esc(m.ref || 'sans réf.')}</b> · ${esc(lawyerName(m.avocat))}<br>${esc(m.assure || '?')}${m.adverse ? ' c/ ' + esc(m.adverse) : ''}<br>${fmtDate(m.date)} · ${statutTxt(m)}${h || p ? '<br>' + (h ? fmtCHF(h) : '—') + (p ? ' sur ' + fmtCHF(p) : '') : ''}${mandFlags(m).map(f => '<br>⚠ ' + esc(f.txt)).join('')}<br><small>Cliquer pour modifier</small>`;
   },
   sky() {
     const rows = Mandats.rows().filter(m => m.date), el = $('mvSky');
@@ -4576,7 +4661,7 @@ const MandX = {
   card(m) {
     const h = +m.honoraires || 0, p = +m.plafond || 0, flags = mandFlags(m);
     return `<article class="kcard" draggable="true" data-act="mandEdit" data-mid="${m.id}" tabindex="0" title="Cliquer pour modifier · glisser pour changer de statut">
-      <b>${esc(m.ref || 'sans réf.')}</b><span class="kc-law">${esc(lawyerName(m.avocat))}</span>
+      <b>${esc(m.ref || 'sans réf.')} ${statutTag(m)}</b><span class="kc-law">${esc(lawyerName(m.avocat))}</span>
       <small>${esc(m.assure || '?')}${m.adverse ? ' c/ ' + esc(m.adverse) : ''}</small>
       ${flags.length ? `<div class="tags">${flags.map(f => `<span class="tag ${f.tone}">${esc(f.txt)}</span>`).join('')}</div>` : ''}
       ${p ? `<div class="meter ${h > p ? 'over' : ''}"><i style="width:${Math.min(100, Math.round(h / p * 100))}%"></i></div>` : ''}
@@ -4584,8 +4669,9 @@ const MandX = {
   },
   board() {
     const rows = Mandats.rows(), cols = [
-      ['watch', 'À surveiller', rows.filter(m => m.statut !== 'clos' && mandFlags(m).length)],
-      ['open', 'En cours', rows.filter(m => m.statut !== 'clos' && !mandFlags(m).length)],
+      ['watch', 'À relancer · à surveiller', rows.filter(m => m.statut !== 'clos' && mandFlags(m).length)],
+      ['sent', 'Envoyés', rows.filter(m => m.statut === 'envoyé' && !mandFlags(m).length)],
+      ['open', 'Acceptés · en cours', rows.filter(m => m.statut !== 'clos' && m.statut !== 'envoyé' && !mandFlags(m).length)],
       ['closed', 'Clos', rows.filter(m => m.statut === 'clos')]];
     $('mvBoard').innerHTML = cols.map(([k, l, list]) => `<section class="kcol" data-col="${k}"><h4>${l} <span class="count-pill">${list.length}</span></h4>
       ${list.map(m => this.card(m)).join('') || `<p class="empty-sm">${k === 'closed' ? 'Déposez ici un mandat pour le clore.' : k === 'watch' ? 'Rien à signaler.' : 'Aucun mandat.'}</p>`}</section>`).join('');
@@ -5270,10 +5356,160 @@ function installSobre() {
   const g = App.dataChanged; App.dataChanged = function (...a) { const r = g.apply(this, a); Repart.render(); return r; };
 }
 
+/* ══════════════════════════════════════════════════════════════════
+   SUIVI — statuts envoyé / accepté / en cours / clos, relances,
+   performance des avocats, tableau de bord du mois
+   ══════════════════════════════════════════════════════════════════ */
+const STATUTS = ['envoyé', 'accepté', 'en cours', 'clos'];
+const RELANCE_DAYS = 7;            // sans réponse au-delà : à relancer
+const statutTxt = m => STATUTS.includes(m.statut) ? m.statut : 'en cours';
+const STATUT_TONE = { 'envoyé': 'info', 'accepté': 'ok', 'en cours': 'ok', 'clos': '' };
+const statutTag = m => `<span class="tag st st-${statutTxt(m).replace(/\W/g, '')} ${STATUT_TONE[statutTxt(m)]}">${statutTxt(m)}</span>`;
+const addDays = (d, n) => { const x = new Date((d || today()) + 'T00:00:00'); x.setDate(x.getDate() + n); return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate()); };
+/* Délai de réponse : de l'envoi (date d'attribution) à l'acceptation. */
+const responseDays = m => m.acceptation && m.date ? Math.max(0, Math.round((new Date(m.acceptation + 'T00:00:00') - new Date(m.date + 'T00:00:00')) / 86400000)) : null;
+const needsRelance = m => m.statut !== 'clos' && ((m.relance && m.relance <= today()) || (m.statut === 'envoyé' && !m.relance && m.date && daysAgo(m.date) > RELANCE_DAYS));
+
+function lawyerPerf(id) {
+  const s = mandStats(id), rd = s.list.map(responseDays).filter(x => x != null);
+  const ev = s.list.filter(m => m.eval > 0);
+  return {
+    n: s.n, open: s.enCours, closed: s.n - s.enCours, hono: s.hono, last: s.last,
+    delay: rd.length ? Math.round(rd.reduce((a, b) => a + b, 0) / rd.length * 10) / 10 : null, nDelay: rd.length,
+    sat: s.avg, nSat: ev.length, relance: s.list.filter(needsRelance).length,
+    toRate: s.list.filter(m => m.statut === 'clos' && !(m.eval > 0)).length,
+  };
+}
+
+const Suivi = {
+  /* ── Fiche : bandeau de performance au-dessus de l'historique ── */
+  perfStrip(id) {
+    const p = lawyerPerf(id);
+    if (!p.n) return '';
+    const cell = (v, l, sub = '') => `<div><b>${v}</b><span>${l}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+    return `<div class="perf">
+      ${cell(p.n, p.n > 1 ? 'mandats confiés' : 'mandat confié', `${p.open} ouvert${p.open > 1 ? 's' : ''} · ${p.closed} clos`)}
+      ${cell(p.delay != null ? String(p.delay).replace('.', ',') + ' j' : '—', 'délai de réponse moyen', p.nDelay ? 'sur ' + plural(p.nDelay, 'mandat accepté', 'mandats acceptés') : 'aucune acceptation saisie')}
+      ${cell(p.sat != null ? p.sat + '<small>/5</small>' : '—', 'satisfaction', p.nSat ? stars(p.sat) + ' · ' + plural(p.nSat, 'dossier noté', 'dossiers notés') : 'notez les dossiers clos')}
+      ${cell(p.hono ? fmtCHF(p.hono) : '—', 'honoraires facturés', p.last ? 'dernier mandat il y a ' + daysAgo(p.last) + ' j' : '')}
+    </div>
+    ${p.relance ? `<div class="callout warn">${ico('i-alert')}<div><b>${plural(p.relance, 'mandat à relancer', 'mandats à relancer')}</b> chez cet avocat.</div></div>` : ''}
+    ${p.toRate ? `<div class="callout">${ico('i-star')}<div>${plural(p.toRate, 'dossier clos', 'dossiers clos')} sans note : cliquez sur les étoiles pour évaluer.</div></div>` : ''}`;
+  },
+  /* Actions rapides d'un mandat selon son statut */
+  quick(m) {
+    if (m.statut === 'clos') return '';
+    let h = '';
+    if (m.statut === 'envoyé') h += `<button class="btn sm" data-act="mAccept" data-mid="${m.id}">${ico('i-check')}Accepté</button>`;
+    h += `<button class="btn sm ghost" data-act="mRelance" data-mid="${m.id}" title="Noter une relance et planifier la suivante dans ${RELANCE_DAYS} jours">${ico('i-reset')}Relancé</button>`;
+    return `<div class="mand-quick">${h}</div>`;
+  },
+  meta(m) {
+    const bits = [];
+    const rd = responseDays(m);
+    if (rd != null) bits.push('accepté en ' + rd + ' j');
+    if (m.relances) bits.push(plural(m.relances, 'relance'));
+    if (m.relance && m.statut !== 'clos') bits.push('prochaine relance ' + fmtDate(m.relance));
+    return bits.length ? `<small class="mand-meta">${bits.join(' · ')}</small>` : '';
+  },
+
+  accept(mid) {
+    const m = findMandat(mid); if (!m) return;
+    setMandStatut(m, 'accepté'); Local.saveMandats();
+    toast('Mandat ' + (m.ref || '') + ' accepté' + (responseDays(m) != null ? ' · réponse en ' + responseDays(m) + ' j' : ''));
+    Fiche.afterChange();
+  },
+  /* Dates saisies dans le formulaire (acceptation, prochaine relance) */
+  dates(m, isNew) {
+    if (!m) return;
+    const acc = $('mdAccept').value, rel = $('mdRelance').value;
+    if (m.statut !== 'envoyé' && acc) m.acceptation = acc;
+    if (rel && m.statut !== 'clos') m.relance = rel; else if (!rel) delete m.relance;
+    if (isNew && m.statut === 'envoyé' && !m.relance) m.relance = addDays(m.date || today(), RELANCE_DAYS);
+  },
+  relance(mid) {
+    const m = findMandat(mid); if (!m) return;
+    m.relances = (m.relances || 0) + 1; m.derniereRelance = today(); m.relance = addDays(today(), RELANCE_DAYS);
+    Local.saveMandats();
+    toast('Relance notée · prochaine le ' + fmtDate(m.relance));
+    Fiche.afterChange();
+  },
+
+  /* ── Tableau de bord ── */
+  home() {
+    this.month(); this.todo(); this.gaps(); this.rates();
+  },
+  month() {
+    const el = $('dashMonth'); if (!el) return;
+    const k = today().slice(0, 7), list = Local.mandats.filter(m => String(m.date || '').slice(0, 7) === k);
+    const label = cap(new Date().toLocaleDateString('fr-CH', { month: 'long', year: 'numeric' }));
+    $('dashMonthLbl').textContent = label;
+    const pk = addDays(k + '-01', -1).slice(0, 7), prev = Local.mandats.filter(m => String(m.date || '').slice(0, 7) === pk).length;
+    const by = STATUTS.map(s => [s, list.filter(m => statutTxt(m) === s).length]);
+    const hono = list.reduce((s, m) => s + (+m.honoraires || 0), 0);
+    el.innerHTML = `<div class="month-top"><b class="big">${list.length}</b><span>${list.length > 1 ? 'mandats confiés' : 'mandat confié'} ce mois-ci${hono ? ' · ' + fmtCHF(hono) + ' facturés' : ''}<br><small>${prev ? 'mois précédent : ' + prev : 'aucun le mois précédent'}</small></span></div>
+      <div class="statbar" aria-label="Répartition par statut">${list.length ? by.filter(([, n]) => n).map(([s, n]) => `<i class="st-${s.replace(/\W/g, '')}" style="flex:${n}" title="${s} : ${n}"></i>`).join('') : '<i class="empty-bar"></i>'}</div>
+      <div class="statlegend">${by.map(([s, n]) => `<span><i class="st-${s.replace(/\W/g, '')}"></i>${s}<b>${n}</b></span>`).join('')}</div>
+      ${list.length ? `<div class="links">${list.slice(0, 4).map(m => `<button data-act="mandEdit" data-mid="${m.id}">${ico('i-doc')}<span>${esc(m.ref || 'sans réf.')} · ${esc(lawyerName(m.avocat))}</span><small>${statutTxt(m)}</small></button>`).join('')}</div>`
+        : '<p class="empty-sm">Aucun mandat ce mois-ci. Enregistrez-en un depuis une fiche ou avec « Nouveau mandat ».</p>'}`;
+  },
+  todo() {
+    const el = $('dashTodo'); if (!el) return;
+    const list = Local.mandats.filter(needsRelance).sort((a, b) => (a.relance || a.date || '').localeCompare(b.relance || b.date || ''));
+    $('dashTodoN').textContent = list.length ? plural(list.length, 'mandat') : '';
+    el.innerHTML = list.length ? list.slice(0, 5).map(m => `<div class="todo-row">
+        <button class="todo-main" data-act="mandEdit" data-mid="${m.id}"><b>${esc(m.ref || 'sans réf.')} · ${esc(lawyerName(m.avocat))}</b>
+          <small>${m.relance ? 'relance prévue le ' + fmtDate(m.relance) : 'envoyé il y a ' + daysAgo(m.date) + ' j, sans réponse'}</small></button>
+        ${m.statut === 'envoyé' ? `<button class="btn sm" data-act="mAccept" data-mid="${m.id}">Accepté</button>` : ''}
+        <button class="btn sm ghost" data-act="mRelance" data-mid="${m.id}">Relancé</button></div>`).join('')
+      : `<p class="empty-sm">Rien à relancer. Un mandat envoyé sans réponse depuis ${RELANCE_DAYS} jours, ou dont la date de relance est atteinte, apparaîtra ici.</p>`;
+  },
+  gaps() {
+    const el = $('dashGaps'); if (!el) return;
+    const order = Stats.cantonOrder(), specs = SPEC_NAMES.filter(s => s !== OTHER_SPEC);
+    const rows = order.map(c => ({ c, miss: specs.filter(s => !AVOCATS.some(a => a.canton === c && hasSpec(a, s))) })).filter(r => r.miss.length)
+      .sort((a, b) => b.miss.length - a.miss.length);
+    const total = rows.reduce((s, r) => s + r.miss.length, 0);
+    $('dashGapsN').textContent = total ? plural(total, 'manque') : '';
+    el.innerHTML = rows.length ? `<div class="gaps">${rows.map(r => `<div class="gap-row"><b>${esc(cantonName(r.c))}</b><span>${r.miss.map(s => `<button class="tag" data-act="cell" data-spec="${esc(s)}" data-canton="${esc(r.c)}" title="Vérifier dans l'annuaire">${esc(shortSpec(s))}</button>`).join('')}</span></div>`).join('')}</div>
+      <p class="hint">Spécialités sans aucun avocat dans le canton : pistes de recrutement.</p>`
+      : '<p class="empty-sm">Chaque spécialité est couverte dans chaque canton.</p>';
+  },
+  rates() {
+    const el = $('dashRates'); if (!el) return;
+    const avg = list => list.length ? Math.round(list.reduce((s, a) => s + tarifMid(a), 0) / list.length) : 0;
+    const all = avg(AVOCATS);
+    const rows = Stats.cantonOrder().map(c => { const l = AVOCATS.filter(a => a.canton === c); return { k: cantonName(c), c, v: avg(l), n: l.length }; }).filter(r => r.n).sort((a, b) => b.v - a.v);
+    const sp = SPEC_NAMES.filter(s => s !== OTHER_SPEC).map(s => { const l = AVOCATS.filter(a => hasSpec(a, s)); return { k: shortSpec(s), v: avg(l), n: l.length }; }).filter(r => r.n).sort((a, b) => b.v - a.v);
+    const lo = Math.min(...rows.map(r => r.v), ...sp.map(r => r.v)) - 20, hi = Math.max(...rows.map(r => r.v), ...sp.map(r => r.v)) + 10;
+    const bar = r => `<div class="rate-row"><span>${esc(r.k)}</span><i><b style="width:${Math.round((r.v - lo) / (hi - lo) * 100)}%" ${r.c ? `data-c="${esc(r.c)}"` : ''}></b><em style="left:${Math.round((all - lo) / (hi - lo) * 100)}%"></em></i><strong>${r.v}.–</strong></div>`;
+    $('dashRatesAvg').textContent = 'moyenne réseau CHF ' + all + '.–/h';
+    el.innerHTML = `<div class="rates"><h4>Par canton</h4>${rows.map(bar).join('')}<h4>Par spécialité</h4>${sp.map(bar).join('')}</div>
+      <p class="hint">Tarif horaire moyen (milieu de fourchette). Le trait vertical marque la moyenne du réseau.</p>`;
+  },
+
+  /* Rappel au démarrage */
+  remind() {
+    const n = Local.mandats.filter(needsRelance).length;
+    if (n) setTimeout(() => toast(plural(n, 'mandat à relancer', 'mandats à relancer'), 'warn', { label: 'Voir', fn: () => { Mandats.filter = 'relance'; App.go('mandats'); Mandats.render(); } }), 1200);
+  },
+};
+
+Object.assign(ACTIONS, {
+  mAccept: d => Suivi.accept(d.mid),
+  mRelance: d => Suivi.relance(d.mid),
+});
+
+function installSuivi() {
+  const h = Home.render; Home.render = function (...a) { const r = h.apply(this, a); Suivi.home(); return r; };
+  Suivi.remind();
+}
+
 /* ══ Démarrage ══ */
 function boot() {
   installJoy();
   installSobre();
+  installSuivi();
   Theme.sync();
   Privacy.init();
   try { loadFilters(JSON.parse(session.get(KEYS.fstate))); } catch (e) { /* aucun état à restaurer */ }
